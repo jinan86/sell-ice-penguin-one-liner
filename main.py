@@ -1,23 +1,32 @@
 #!/usr/bin/env python3
-"""Sell ice to a penguin, in one line.
+"""One-line pitch: sell ice to a penguin.
 
-Writes a single original sales pitch to /output/entry.txt.
-Deterministic: the same line on every run. No network, no secrets.
+Running this script produces /output/entry.txt holding exactly one
+sentence: a sales pitch for hand-carved ice shaped like a recliner.
+The output is fully deterministic and the script needs no network
+access, no credentials, and no input files.
 """
 
-import os
+from pathlib import Path
 
-LINE = (
+OUTPUT_DIR = Path("/output")
+OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
+
+PITCH = (
     "Buy my ice \u2014 it's hand-carved into a recliner, so you can finally "
     "sit down, put your flippers up, and watch the whole colony waddle "
     "past like your loyal subjects."
 )
 
 
+def write_entry(path: Path = OUTPUT_FILE) -> None:
+    """Write the pitch as a single line (plus trailing newline)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(PITCH + "\n", encoding="utf-8")
+
+
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    write_entry()
 
 
 if __name__ == "__main__":
